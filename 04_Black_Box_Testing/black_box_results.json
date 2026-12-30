@@ -1,0 +1,83 @@
+[
+  {
+    "id": "BB-EP-01",
+    "technique": "Equivalence Partitioning",
+    "moduleName": "Auth",
+    "inputSummary": "Empty email & password",
+    "expected": "400 Bad Request",
+    "actual": "HTTP 400: Invalid login payload",
+    "status": "PASS"
+  },
+  {
+    "id": "BB-EP-02",
+    "technique": "Equivalence Partitioning",
+    "moduleName": "Members",
+    "inputSummary": "Invalid email domain (bad@gmail.com)",
+    "expected": "400 domain tag error",
+    "actual": "HTTP 400: Member emails must end with @member.app",
+    "status": "PASS"
+  },
+  {
+    "id": "BB-EP-03",
+    "technique": "Equivalence Partitioning",
+    "moduleName": "Promo Codes",
+    "inputSummary": "Valid active promo QA10",
+    "expected": "200 valid discount",
+    "actual": "HTTP 200: discount=10",
+    "status": "PASS"
+  },
+  {
+    "id": "BB-BVA-01",
+    "technique": "Boundary Value Analysis",
+    "moduleName": "Promo Codes",
+    "inputSummary": "discount_percent: 0, 0.01, 15, 15.01",
+    "expected": "400, 201, 201, 400",
+    "actual": "400, 201, 201, 400",
+    "status": "PASS"
+  },
+  {
+    "id": "BB-BVA-02",
+    "technique": "Boundary Value Analysis",
+    "moduleName": "Messages",
+    "inputSummary": "body length: 0, 2000, 2001 chars",
+    "expected": "400, 201, 400",
+    "actual": "400, 201, 400",
+    "status": "PASS"
+  },
+  {
+    "id": "BB-EG-01",
+    "technique": "Error Guessing",
+    "moduleName": "Members",
+    "inputSummary": "Duplicate phone +251911220001",
+    "expected": "409 Conflict",
+    "actual": "HTTP 409: A member with this phone number already exists",
+    "status": "PASS"
+  },
+  {
+    "id": "BB-EG-02",
+    "technique": "Error Guessing",
+    "moduleName": "Members",
+    "inputSummary": "Non-numeric memberId \"abc\"",
+    "expected": "400 Bad Request",
+    "actual": "HTTP 400: Invalid member id",
+    "status": "PASS"
+  },
+  {
+    "id": "BB-UC-01",
+    "technique": "Use Case / Negative UI",
+    "moduleName": "Auth UI",
+    "inputSummary": "Wrong password via /login form",
+    "expected": "Inline/toast error displayed",
+    "actual": "Error displayed cleanly",
+    "status": "PASS"
+  },
+  {
+    "id": "BB-EG-03",
+    "technique": "Error Guessing / UI Consistency",
+    "moduleName": "Branches UI",
+    "inputSummary": "Compare Add vs Edit Branch Phone required",
+    "expected": "Consistent required validation",
+    "actual": "addPhoneReq=true, editPhoneReq=true",
+    "status": "PASS"
+  }
+]

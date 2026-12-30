@@ -1,0 +1,222 @@
+
+ RUN  v5.1.2 /home/ermi/gym_managment/backend
+      Coverage enabled with v8
+
+stdout | ../06_Automated_Testing/integration/04_remaining_cases_integration.test.ts
+◇ injected env (8) from .env // tip: ⌘ enable debugging { debug: true }
+
+stdout | ../06_Automated_Testing/integration/04_remaining_cases_integration.test.ts
+◇ injected env (0) from .env // tip: ⌘ override existing { override: true }
+
+ ✓ ../06_Automated_Testing/integration/04_remaining_cases_integration.test.ts (3 tests) 15792ms
+   ✓ Remaining Targeted Integration Cases (TC-014, TC-030, TC-035) (3)
+     ✓ TC-014: Deactivating a Trainer unassigns their active clients and reactivating restores account 507ms
+     ✓ TC-030: Off-peak package access verdict denies entry during configured peak hours 1076ms
+     ✓ TC-035: Member requests branch trainer, staff approves, and member unassigns trainer 812ms
+stdout | ../06_Automated_Testing/integration/03_core_modules_integration.test.ts
+◇ injected env (8) from .env // tip: ◈ encrypted .env [www.dotenvx.com]
+
+stdout | ../06_Automated_Testing/integration/03_core_modules_integration.test.ts
+◇ injected env (0) from .env // tip: ⌘ suppress logs { quiet: true }
+
+ ✓ ../06_Automated_Testing/integration/03_core_modules_integration.test.ts (9 tests) 20341ms
+   ✓ Core Backend Modules Integration, Black-Box & Concurrency Tests (9)
+     ✓ TC-012: Branches CRUD validation and status toggle 571ms
+     ✓ TC-016: Staff leave request submission & Manager approval 490ms
+     ✓ TC-017 & TC-021: Member registration duplicate 409 & Medical Info CRUD 966ms
+     ✓ TC-025, TC-026 & TC-029: Membership assign w/ promo, state transitions (freeze/upgrade/cancel) & QR scan toggle 1823ms
+     ✓ TC-027: Concurrent double-approval of freeze request must allow only 1 approval 1405ms
+     ✓ TC-033: Class booking capacity 1, waitlist & auto-promotion on cancel 1618ms
+     ✓ TC-036 & TC-037 & TC-040: Workout plans, Trainer Reviews BVA, and Revenue Report 1495ms
+stdout | ../06_Automated_Testing/security/01_auth_and_security.test.ts
+◇ injected env (8) from .env // tip: ⌘ custom filepath { path: '/custom/path/.env' }
+
+stdout | ../06_Automated_Testing/security/01_auth_and_security.test.ts
+◇ injected env (0) from .env // tip: ◈ secrets for agents [www.dotenvx.com]
+
+stdout | ../06_Automated_Testing/security/01_auth_and_security.test.ts > Auth, OTP & Core Security Integration Tests (TC-002..TC-009, TC-041) > TC-009: Forgot-password OTP request caps at 3/hr (429) and verify locks out after 5 wrong OTPs
+[mailer] SMTP not configured — logging instead of sending:
+  From: MyGym <ermiasmuluget71@gmail.com>
+  To: member1.personal@test.local
+  Subject: 4837 is your MyGym password reset code
+  Your MyGym password reset code is 4837.
+
+It expires in 10 minutes. If you didn't request a password reset, you can ignore this email.
+
+stdout | ../06_Automated_Testing/security/01_auth_and_security.test.ts > Auth, OTP & Core Security Integration Tests (TC-002..TC-009, TC-041) > TC-009: Forgot-password OTP request caps at 3/hr (429) and verify locks out after 5 wrong OTPs
+[mailer] SMTP not configured — logging instead of sending:
+  From: MyGym <ermiasmuluget71@gmail.com>
+  To: member1.personal@test.local
+  Subject: 1771 is your MyGym password reset code
+  Your MyGym password reset code is 1771.
+
+It expires in 10 minutes. If you didn't request a password reset, you can ignore this email.
+
+stdout | ../06_Automated_Testing/security/01_auth_and_security.test.ts > Auth, OTP & Core Security Integration Tests (TC-002..TC-009, TC-041) > TC-009: Forgot-password OTP request caps at 3/hr (429) and verify locks out after 5 wrong OTPs
+[mailer] SMTP not configured — logging instead of sending:
+  From: MyGym <ermiasmuluget71@gmail.com>
+  To: member1.personal@test.local
+  Subject: 2308 is your MyGym password reset code
+  Your MyGym password reset code is 2308.
+
+It expires in 10 minutes. If you didn't request a password reset, you can ignore this email.
+
+ ✓ ../06_Automated_Testing/security/01_auth_and_security.test.ts (9 tests) 16972ms
+   ✓ Auth, OTP & Core Security Integration Tests (TC-002..TC-009, TC-041) (9)
+     ✓ TC-008: Password change enforces min 6 chars (BVA) and verifies current password 704ms
+     ✓ TC-009: Forgot-password OTP request caps at 3/hr (429) and verify locks out after 5 wrong OTPs 2390ms
+stdout | ../06_Automated_Testing/security/02_rbac_and_idor_security.test.ts
+◇ injected env (8) from .env // tip: ⌘ multiple files { path: ['.env.local', '.env'] }
+
+stdout | ../06_Automated_Testing/security/02_rbac_and_idor_security.test.ts
+◇ injected env (0) from .env // tip: ⌁ auth for agents [www.vestauth.com]
+
+ ✓ ../06_Automated_Testing/security/02_rbac_and_idor_security.test.ts (11 tests) 10945ms
+stdout | ../06_Automated_Testing/unit/backend/utils_and_middleware.unit.test.ts
+◇ injected env (17) from .env // tip: ⌘ custom filepath { path: '/custom/path/.env' }
+
+ ✓ ../06_Automated_Testing/unit/backend/utils_and_middleware.unit.test.ts (10 tests) 20ms
+stdout | ../06_Automated_Testing/unit/backend/progress_service.whitebox.test.ts
+◇ injected env (17) from .env // tip: ⌘ enable debugging { debug: true }
+
+ ✓ ../06_Automated_Testing/unit/backend/progress_service.whitebox.test.ts (9 tests) 9ms
+stdout | ../06_Automated_Testing/unit/backend/class_bookings_parsers.whitebox.test.ts
+◇ injected env (17) from .env // tip: ◈ encrypted .env [www.dotenvx.com]
+
+ ✓ ../06_Automated_Testing/unit/backend/class_bookings_parsers.whitebox.test.ts (6 tests) 8ms
+ ✓ ../06_Automated_Testing/unit/backend/memberships_status.whitebox.test.ts (9 tests) 7ms
+
+ Test Files  8 passed (8)
+      Tests  66 passed (66)
+   Start at  22:26:08
+   Duration  68.03s (tests 96%, import 3%, transform 1%)
+
+ % Coverage report from v8
+-------------------|---------|----------|---------|---------|-------------------
+File               | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+-------------------|---------|----------|---------|---------|-------------------
+All files          |   31.01 |    22.69 |   37.82 |   31.35 |                   
+ src               |   85.18 |    35.71 |      75 |    84.9 |                   
+  app.ts           |   85.18 |    35.71 |      75 |    84.9 | 97-106            
+ src/config        |      90 |       55 |     100 |      90 |                   
+  database.ts      |     100 |      100 |     100 |     100 |                   
+  env.ts           |   83.33 |       55 |     100 |   83.33 | 7                 
+ src/jobs          |      40 |      100 |      25 |   66.66 |                   
+  index.ts         |      40 |      100 |      25 |   66.66 | 13                
+ src/middleware    |     100 |      100 |     100 |     100 |                   
+  auth.ts          |     100 |      100 |     100 |     100 |                   
+  branchScope.ts   |     100 |      100 |     100 |     100 |                   
+  upload.ts        |     100 |      100 |     100 |     100 |                   
+ ...les/attendance |   38.99 |     27.5 |   29.41 |   40.25 |                   
+  ...controller.ts |   22.22 |       25 |   28.57 |    22.5 | ...7,66-67,74-174 
+  ...nce.routes.ts |     100 |      100 |     100 |     100 |                   
+  ...ce.service.ts |   51.42 |    30.55 |      30 |   54.54 | 39,123-215,234    
+ src/modules/auth  |   53.37 |    40.88 |   63.33 |   53.37 |                   
+  ...controller.ts |   50.68 |    46.66 |   55.55 |   50.68 | ...66-269,281-305 
+  auth.routes.ts   |     100 |      100 |     100 |     100 |                   
+  auth.service.ts  |   52.85 |     37.5 |   66.66 |   52.85 | ...89,444,461-517 
+ ...s/body-records |   11.37 |     4.52 |    5.55 |   12.09 |                   
+  ...controller.ts |    8.58 |     5.73 |    4.76 |    8.58 | ...1,86-87,93-300 
+  ...rds.routes.ts |     100 |      100 |     100 |     100 |                   
+  ...ds.service.ts |     7.2 |     3.49 |    6.66 |    8.41 | ...6,61-62,73-334 
+ ...dules/branches |   33.05 |    31.03 |   66.66 |   33.05 |                   
+  ...controller.ts |   30.08 |    31.03 |   66.66 |   30.08 | ...06-207,218-219 
+  ...hes.routes.ts |     100 |      100 |     100 |     100 |                   
+ ...class-bookings |   72.13 |     57.2 |   82.14 |    73.2 |                   
+  ...controller.ts |    54.9 |    44.44 |   85.71 |      56 | ...9-80,85,92-104 
+  ...ngs.routes.ts |     100 |      100 |     100 |     100 |                   
+  ...gs.service.ts |    75.6 |    58.33 |   80.95 |    76.8 | ...18-632,666-694 
+ ...ules/exercises |    8.62 |        0 |       0 |    8.77 |                   
+  ...controller.ts |    3.44 |        0 |       0 |    3.44 | 7-27,38-60        
+  ...ses.routes.ts |     100 |      100 |     100 |     100 |                   
+  ...es.service.ts |       0 |        0 |       0 |       0 | 31-111            
+ ...leave-requests |   49.37 |    41.86 |   71.42 |   48.73 |                   
+  ...controller.ts |    28.4 |     23.8 |      40 |    28.4 | ...51-152,157-202 
+  ...sts.routes.ts |     100 |      100 |     100 |     100 |                   
+  ...ts.service.ts |    72.3 |    59.09 |   88.88 |   71.42 | ...24-225,240-254 
+ ...odules/medical |    77.1 |    64.51 |     100 |   76.54 |                   
+  ...controller.ts |   53.12 |    56.25 |     100 |   53.12 | ...49,55-56,67-68 
+  ...cal.routes.ts |     100 |      100 |     100 |     100 |                   
+  ...al.service.ts |   91.66 |    67.39 |     100 |    91.3 | 44,59,123-127     
+ ...member-profile |   24.37 |    22.17 |      20 |   20.86 |                   
+  ...controller.ts |   14.51 |     10.3 |   22.22 |   14.63 | ...45-248,256-288 
+  ...ile.routes.ts |     100 |      100 |     100 |     100 |                   
+  ...le.service.ts |       0 |        0 |       0 |       0 | 51-290            
+  ...ss.service.ts |   40.56 |    59.72 |   29.41 |   33.73 | ...,71-80,104-286 
+ ...odules/members |   19.39 |    17.51 |   38.88 |   19.38 |                   
+  ...controller.ts |   21.21 |    18.51 |   44.44 |   21.09 | ...53-254,258-282 
+  ...ers.routes.ts |     100 |      100 |     100 |     100 |                   
+  ...rs.service.ts |    11.7 |    16.91 |   33.33 |   11.82 | ...48-156,177-416 
+ ...es/memberships |   46.18 |    38.97 |   60.97 |   46.84 |                   
+  ...controller.ts |   31.38 |    31.81 |      48 |   31.96 | ...98,602,613-670 
+  ...ips.routes.ts |     100 |      100 |     100 |     100 |                   
+  ...ps.service.ts |      50 |    39.83 |   54.76 |   50.85 | ...1309,1342-1433 
+  ...ips.status.ts |     100 |    94.73 |     100 |     100 | 94                
+ ...dules/messages |    11.9 |     5.61 |    8.33 |   11.94 |                   
+  ...controller.ts |      15 |    13.15 |      25 |   14.86 | ...5,41-54,62-178 
+  ...ges.routes.ts |     100 |      100 |     100 |     100 |                   
+  ...es.service.ts |    1.23 |        0 |       0 |    1.28 | 20-375            
+ .../notifications |   18.52 |     9.84 |    37.5 |   18.65 |                   
+  ...controller.ts |   29.03 |    36.95 |   33.33 |   29.03 | ...97-198,209-212 
+  ...ons.routes.ts |     100 |      100 |     100 |     100 |                   
+  ...ns.service.ts |    1.14 |        0 |       0 |    1.17 | 30-183,253-918    
+  ...on.service.ts |   38.09 |    31.11 |     100 |   40.74 | ...37-139,153-172 
+ ...s/organization |    10.2 |     4.54 |   14.28 |    10.3 |                   
+  ...controller.ts |   18.75 |       20 |   33.33 |   18.75 | 19-30,37-38,45-67 
+  ...ion.routes.ts |     100 |      100 |     100 |     100 |                   
+  ...on.service.ts |       0 |        0 |       0 |       0 | 33-167            
+ ...dules/packages |   22.54 |    15.88 |   33.33 |   21.89 |                   
+  ...controller.ts |   20.58 |    13.63 |   44.44 |    19.4 | ...,97-98,111-255 
+  ...ges.routes.ts |     100 |      100 |     100 |     100 |                   
+  ...es.service.ts |   18.03 |    19.51 |   22.22 |   18.33 | 38-43,73-198      
+ ...es/promo-codes |   37.12 |     37.2 |      50 |    37.4 |                   
+  ...controller.ts |   30.58 |    34.54 |      50 |   30.58 | ...15-116,125-174 
+  ...des.routes.ts |     100 |      100 |     100 |     100 |                   
+  ...es.service.ts |   42.85 |    41.93 |      50 |    43.9 | ...99,110,116-137 
+ ...ules/schedules |     4.4 |        0 |       0 |    4.57 |                   
+  ...controller.ts |    2.17 |        0 |       0 |    2.24 | 14,27-181         
+  ...les.routes.ts |     100 |      100 |     100 |     100 |                   
+  ...es.service.ts |       0 |        0 |       0 |       0 | 34-227            
+ ...shift-schedule |    55.7 |    35.59 |   63.15 |    55.1 |                   
+  ...controller.ts |    40.9 |     27.9 |      50 |    40.9 | ...69-170,191-196 
+  ...ule.routes.ts |     100 |      100 |     100 |     100 |                   
+  ...le.service.ts |   75.43 |    56.25 |   69.23 |   74.54 | ...47-171,230-237 
+ src/modules/staff |   23.86 |    19.45 |   32.25 |   23.57 |                   
+  ...controller.ts |   29.56 |    32.84 |   58.33 |    28.8 | ...34-335,342-394 
+  staff.routes.ts  |     100 |      100 |     100 |     100 |                   
+  staff.service.ts |   14.04 |     4.16 |   15.78 |    14.2 | ...65-473,505-548 
+ ...aff-attendance |    4.95 |        0 |       0 |    5.05 |                   
+  ...controller.ts |    2.32 |        0 |       0 |    2.38 | 21-97             
+  ...nce.routes.ts |     100 |      100 |     100 |     100 |                   
+  ...ce.service.ts |       0 |        0 |       0 |       0 | 11-192            
+ ...iner-dashboard |    8.79 |        0 |       0 |    9.19 |                   
+  ...controller.ts |    3.17 |        0 |       0 |    3.38 | 33-34,53-258      
+  ...ard.routes.ts |     100 |      100 |     100 |     100 |                   
+  ...rd.service.ts |    6.38 |        0 |       0 |    6.38 | 36-313            
+ ...er-performance |    4.57 |     4.16 |    4.34 |    4.93 |                   
+  ...ry.service.ts |   83.33 |    83.33 |     100 |     100 | 30                
+  ...controller.ts |       0 |        0 |       0 |       0 | 12-94             
+  ...nce.routes.ts |     100 |      100 |     100 |     100 |                   
+  ...ce.service.ts |       0 |        0 |       0 |       0 | 45-437            
+ ...rainer-profile |    4.78 |        0 |       0 |    5.04 |                   
+  ...controller.ts |    4.34 |        0 |       0 |    4.65 | 24,51-203         
+  ...ile.routes.ts |     100 |      100 |     100 |     100 |                   
+  ...le.service.ts |    0.65 |        0 |       0 |    0.68 | 16-583            
+ ...ainer-requests |   43.55 |    33.05 |   54.16 |   43.43 |                   
+  ...controller.ts |    25.6 |    28.81 |      50 |    25.6 | ...48-249,256-261 
+  ...sts.routes.ts |     100 |      100 |     100 |     100 |                   
+  ...ts.service.ts |   62.63 |    37.09 |   56.25 |   63.21 | ...50,373,394-395 
+ ...rainer-reviews |   45.45 |    30.43 |   42.85 |   47.88 |                   
+  ...controller.ts |   35.55 |    31.81 |   33.33 |   35.55 | ...67,72-73,98-99 
+  ...ews.routes.ts |     100 |      100 |     100 |     100 |                   
+  ...ws.service.ts |   53.57 |    29.16 |      50 |   63.63 | 132-170           
+ .../workout-plans |   19.27 |    13.85 |   29.82 |   19.88 |                   
+  ...controller.ts |   16.31 |     11.4 |   33.33 |   18.13 | ...34-277,289-441 
+  ...ans.routes.ts |     100 |      100 |     100 |     100 |                   
+  ...ns.service.ts |   17.84 |    16.32 |    28.2 |   17.25 | ...7-453,473-1060 
+ src/utils         |   86.84 |    66.66 |     100 |   89.18 |                   
+  mailer.ts        |      80 |       50 |     100 |      80 | 19,54             
+  qrToken.ts       |     100 |      100 |     100 |     100 |                   
+  rateLimit.ts     |   81.25 |       70 |     100 |   86.66 | 27-28             
+  roleEmail.ts     |     100 |      100 |     100 |     100 |                   
+-------------------|---------|----------|---------|---------|-------------------

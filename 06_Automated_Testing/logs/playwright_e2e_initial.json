@@ -1,0 +1,110 @@
+{
+  "timestamp": "2026-12-30T19:01:00.306Z",
+  "frontendUrl": "http://127.0.0.1:5174",
+  "checks": [
+    {
+      "id": "E2E-LANDING",
+      "title": "Landing Page Load & Responsive Layout",
+      "status": "PASS",
+      "detail": "Desktop overflow=false, Mobile overflow=false",
+      "screenshot": "01_landing_desktop.png"
+    },
+    {
+      "id": "TC-043-OWNER",
+      "title": "Owner Login & Dashboard Redirect",
+      "status": "PASS",
+      "detail": "Landed on http://127.0.0.1:5174/dashboard",
+      "screenshot": "02_owner_dashboard.png"
+    },
+    {
+      "id": "TC-047-ANALYTICS",
+      "title": "AnalyticsCRM Displays Real vs Hardcoded Retention Metric",
+      "status": "FAIL",
+      "detail": "Defect confirmed: hardcoded \"88%\" and \"+2.1% vs last cycle\" displayed",
+      "screenshot": "02_analytics_crm.png"
+    },
+    {
+      "id": "TC-048-A11Y",
+      "title": "Settings Page Accessible Form Labels",
+      "status": "FAIL",
+      "detail": "visibleInputs=8, unlabeledInputs=7",
+      "screenshot": "03_settings_a11y.png"
+    },
+    {
+      "id": "TC-045-RECEP",
+      "title": "Receptionist Members & Billing Portal Load",
+      "status": "PASS",
+      "detail": "Members and Billing pages rendered cleanly",
+      "screenshot": "03_recep_members.png"
+    },
+    {
+      "id": "TC-043-TRAINER",
+      "title": "Trainer Login & /trainer Redirect",
+      "status": "PASS",
+      "detail": "Landed on http://127.0.0.1:5174/trainer",
+      "screenshot": "05_trainer_dashboard.png"
+    },
+    {
+      "id": "TC-046-XSS",
+      "title": "Trainer Profile Rejects/Sanitizes javascript: Social URL",
+      "status": "FAIL",
+      "detail": "API PUT status=200, rendered unsafe <a href>=javascript:throw new Error('React has blocked a javascript: URL as a security precaution.')",
+      "screenshot": "06_trainer_profile_xss.png"
+    },
+    {
+      "id": "TC-044-CLASSES-LINK",
+      "title": "Member Home \"Browse All Classes\" Navigates to /member/classes",
+      "status": "FAIL",
+      "detail": "Link href=\"/classes\", URL after click=\"http://127.0.0.1:5174/member-home\"",
+      "screenshot": "08_member_browse_classes_click.png"
+    },
+    {
+      "id": "TC-049-MEMBER-UAT",
+      "title": "Member Portal Responsive & Core Pages Check",
+      "status": "PASS",
+      "detail": "MemberHome mobile 375px overflow=false",
+      "screenshot": "06_member_home_mobile_375.png"
+    }
+  ],
+  "consoleErrors": [],
+  "pageErrors": [],
+  "responsiveChecks": [
+    {
+      "page": "Landing",
+      "viewport": "1280x800",
+      "scrollWidth": 1280,
+      "clientWidth": 1280,
+      "horizontalOverflow": false,
+      "visibleInputs": 0,
+      "unlabeledInputs": 0
+    },
+    {
+      "page": "Landing",
+      "viewport": "375x812",
+      "scrollWidth": 375,
+      "clientWidth": 375,
+      "horizontalOverflow": false,
+      "visibleInputs": 0,
+      "unlabeledInputs": 0
+    },
+    {
+      "page": "Settings",
+      "viewport": "1280x800",
+      "scrollWidth": 1280,
+      "clientWidth": 1280,
+      "horizontalOverflow": false,
+      "visibleInputs": 8,
+      "unlabeledInputs": 7
+    },
+    {
+      "page": "MemberHome",
+      "viewport": "375x812",
+      "scrollWidth": 375,
+      "clientWidth": 375,
+      "horizontalOverflow": false,
+      "visibleInputs": 1,
+      "unlabeledInputs": 0
+    }
+  ],
+  "a11yChecks": []
+}

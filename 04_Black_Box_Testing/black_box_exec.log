@@ -1,0 +1,11 @@
+[PASS] BB-EP-01 (Equivalence Partitioning) — Auth: HTTP 400: Invalid login payload
+[PASS] BB-EP-02 (Equivalence Partitioning) — Members: HTTP 400: Member emails must end with @member.app
+[PASS] BB-EP-03 (Equivalence Partitioning) — Promo Codes: HTTP 200: discount=10
+[FAIL] BB-BVA-01 (Boundary Value Analysis) — Promo Codes: 400, 409, 409, 400
+[PASS] BB-BVA-02 (Boundary Value Analysis) — Messages: 400, 201, 400
+[PASS] BB-EG-01 (Error Guessing) — Members: HTTP 409: A member with this phone number already exists
+[PASS] BB-EG-02 (Error Guessing) — Members: HTTP 400: Invalid member id
+[PASS] BB-UC-01 (Use Case / Negative UI) — Auth UI: Error displayed cleanly
+[FAIL] BB-EG-03 (Error Guessing / UI Consistency) — Branches UI: addPhoneReq=false, editPhoneReq=null
+
+Black-Box Summary: 9 cases, PASS=7, FAIL=2
