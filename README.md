@@ -5,7 +5,7 @@
 **Standards:** IEEE 829 (Software Test Documentation), IEEE 830 (SRS), ISO/IEC 9126 (Software Quality Evaluation)  
 **QA Date:** 2026-12-30  
 
-> **Repository Scope Note:** Per project submission requirements, application source directories (`backend/`, `frontend/`, `mobile/`, `MOBILE_SETUP.md`) were removed from this repository after completing all static, unit, white-box, integration, black-box, E2E, manual, security, and performance tests. A full backup of the original application code is preserved separately outside this directory. All QA documentation, automated test scripts, raw logs, V8 coverage reports, screenshots, Excel workbooks, Word documents, and PDFs (including the full SRS) are contained here.
+> **Repository Scope Note:** Per project submission requirements, application source directories, unit, white-box, integration, black-box, E2E, manual, security, and performance tests. A full backup of the original application code is preserved separately outside this directory. All QA documentation, automated test scripts, raw logs, V8 coverage reports, screenshots, Excel workbooks, Word documents, and PDFs (including the full SRS) are contained here.
 
 ---
 
