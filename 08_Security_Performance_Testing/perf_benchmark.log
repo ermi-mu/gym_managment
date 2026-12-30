@@ -1,0 +1,119 @@
+{
+  "timestamp": "2026-12-30T19:23:13.291Z",
+  "apiBase": "http://127.0.0.1:4001",
+  "endpoints": [
+    {
+      "name": "Health Check",
+      "method": "GET",
+      "url": "/health",
+      "iterations": 50,
+      "errors": 0,
+      "count": 50,
+      "minMs": 0.81,
+      "avgMs": 2.64,
+      "p50Ms": 2.07,
+      "p95Ms": 6.48,
+      "maxMs": 10
+    },
+    {
+      "name": "Staff Login (bcrypt + JWT)",
+      "method": "POST",
+      "url": "/api/auth/login",
+      "iterations": 15,
+      "errors": 0,
+      "count": 15,
+      "minMs": 14.45,
+      "avgMs": 63.7,
+      "p50Ms": 14.8,
+      "p95Ms": 384.03,
+      "maxMs": 384.03
+    },
+    {
+      "name": "List Members",
+      "method": "GET",
+      "url": "/api/members",
+      "iterations": 30,
+      "errors": 0,
+      "count": 30,
+      "minMs": 3.59,
+      "avgMs": 4.31,
+      "p50Ms": 4.05,
+      "p95Ms": 5.49,
+      "maxMs": 5.63
+    },
+    {
+      "name": "List Schedules",
+      "method": "GET",
+      "url": "/api/schedules",
+      "iterations": 30,
+      "errors": 0,
+      "count": 30,
+      "minMs": 1.93,
+      "avgMs": 3.1,
+      "p50Ms": 3.13,
+      "p95Ms": 4.07,
+      "maxMs": 5.03
+    },
+    {
+      "name": "Exercise Library (171 rows)",
+      "method": "GET",
+      "url": "/api/exercises",
+      "iterations": 30,
+      "errors": 0,
+      "count": 30,
+      "minMs": 3.59,
+      "avgMs": 5.29,
+      "p50Ms": 4.91,
+      "p95Ms": 7.53,
+      "maxMs": 8.84
+    },
+    {
+      "name": "Revenue Report (monthly)",
+      "method": "GET",
+      "url": "/api/memberships/reports/revenue?period=monthly",
+      "iterations": 25,
+      "errors": 0,
+      "count": 25,
+      "minMs": 3.07,
+      "avgMs": 3.7,
+      "p50Ms": 3.63,
+      "p95Ms": 4.26,
+      "maxMs": 5.51
+    },
+    {
+      "name": "Member Class Sessions",
+      "method": "GET",
+      "url": "/api/class-bookings/sessions",
+      "iterations": 25,
+      "errors": 0,
+      "count": 25,
+      "minMs": 3.93,
+      "avgMs": 4.25,
+      "p50Ms": 4.1,
+      "p95Ms": 4.82,
+      "maxMs": 5.77
+    }
+  ],
+  "concurrency": {
+    "concurrentRequests": 20,
+    "totalWallTimeMs": 51,
+    "throughputReqPerSec": 392.16,
+    "errors": 0,
+    "count": 20,
+    "minMs": 16.91,
+    "avgMs": 32.38,
+    "p50Ms": 34.42,
+    "p95Ms": 48.2,
+    "maxMs": 48.2
+  },
+  "dbBench": {
+    "query": "Members + Branches JOIN (30 runs)",
+    "count": 30,
+    "minMs": 0.37,
+    "avgMs": 0.7,
+    "p50Ms": 0.57,
+    "p95Ms": 1.3,
+    "maxMs": 3.39
+  },
+  "benchmarkProcessRssMb": 97.15
+}

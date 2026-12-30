@@ -1,0 +1,33 @@
+◇ injected env (10) from .env // tip: ⌘ enable debugging { debug: true }
+Applied 001_organizations_and_branches.sql
+Applied 002_staff_and_permissions.sql
+Applied 003_trainer_profiles.sql
+Applied 004_members_and_medical.sql
+Applied 005_membership_packages_and_memberships.sql
+Applied 006_assessments.sql
+Applied 007_seed_permissions.sql
+Applied 008_member_profiles.sql
+Applied 009_schedules.sql
+Applied 010_trainer_requests.sql
+Applied 011_member_trainer_assignments.sql
+Applied 012_trainer_sessions.sql
+Applied 013_session_attendance.sql
+Applied 014_body_records.sql
+Applied 015_shift_schedules.sql
+Applied 016_attendance_and_access.sql
+Applied 017_payments_and_billing.sql
+Applied 018_exercise_library.sql
+Applied 019_membership_renewal_requests.sql
+Applied 020_workout_plans.sql
+Applied 021_workout_plan_assignments.sql
+Applied 022_class_bookings.sql
+Applied 023_staff_qr_and_attendance.sql
+Applied 024_leave_requests.sql
+Applied 025_trainer_reviews.sql
+Applied 026_messaging.sql
+Applied 027_notification_preferences.sql
+Applied 028_member_progress.sql
+Applied 029_exercise_completions.sql
+Applied 030_assignment_history.sql
+Applied 031_push_tokens.sql
+Migrations up to date.

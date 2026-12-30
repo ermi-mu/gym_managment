@@ -1,0 +1,11 @@
+[PASS] E2E-LANDING: Landing Page Load & Responsive Layout — Desktop overflow=false, Mobile overflow=false
+[PASS] TC-043-OWNER: Owner Login & Dashboard Redirect — Landed on http://127.0.0.1:5174/dashboard
+[PASS] TC-047-ANALYTICS: AnalyticsCRM Displays Real vs Hardcoded Retention Metric — Dynamic metrics verified
+[FAIL] TC-048-A11Y: Settings Page Accessible Form Labels — visibleInputs=8, unlabeledInputs=1
+[PASS] TC-045-RECEP: Receptionist Members & Billing Portal Load — Members and Billing pages rendered cleanly
+[PASS] TC-043-TRAINER: Trainer Login & /trainer Redirect — Landed on http://127.0.0.1:5174/trainer
+[PASS] TC-046-XSS: Trainer Profile Rejects/Sanitizes javascript: Social URL — API PUT status=400, rendered unsafe <a href>=null
+[PASS] TC-044-CLASSES-LINK: Member Home "Browse All Classes" Navigates to /member/classes — Link href="/member/classes", URL after click="http://127.0.0.1:5174/member/classes"
+[PASS] TC-049-MEMBER-UAT: Member Portal Responsive & Core Pages Check — MemberHome mobile 375px overflow=false
+
+E2E Summary: 9 checks, 1 FAIL, consoleErrors=1, pageErrors=0

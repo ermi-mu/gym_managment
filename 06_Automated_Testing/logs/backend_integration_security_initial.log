@@ -1,0 +1,337 @@
+
+ RUN  v5.1.2 /home/ermi/gym_managment/backend
+
+stdout | ../06_Automated_Testing/security/01_auth_and_security.test.ts
+◇ injected env (8) from .env // tip: ◈ secrets for agents [www.dotenvx.com]
+
+stdout | ../06_Automated_Testing/security/01_auth_and_security.test.ts
+◇ injected env (0) from .env // tip: ◈ secrets for agents [www.dotenvx.com]
+
+stdout | ../06_Automated_Testing/security/01_auth_and_security.test.ts > Auth, OTP & Core Security Integration Tests (TC-002..TC-009, TC-041) > TC-009: Forgot-password OTP request caps at 3/hr (429) and verify locks out after 5 wrong OTPs
+[mailer] SMTP not configured — logging instead of sending:
+  From: MyGym <ermiasmuluget71@gmail.com>
+  To: member1.personal@test.local
+  Subject: 1873 is your MyGym password reset code
+  Your MyGym password reset code is 1873.
+
+It expires in 10 minutes. If you didn't request a password reset, you can ignore this email.
+
+stdout | ../06_Automated_Testing/security/01_auth_and_security.test.ts > Auth, OTP & Core Security Integration Tests (TC-002..TC-009, TC-041) > TC-009: Forgot-password OTP request caps at 3/hr (429) and verify locks out after 5 wrong OTPs
+[mailer] SMTP not configured — logging instead of sending:
+  From: MyGym <ermiasmuluget71@gmail.com>
+  To: member1.personal@test.local
+  Subject: 6942 is your MyGym password reset code
+  Your MyGym password reset code is 6942.
+
+It expires in 10 minutes. If you didn't request a password reset, you can ignore this email.
+
+stdout | ../06_Automated_Testing/security/01_auth_and_security.test.ts > Auth, OTP & Core Security Integration Tests (TC-002..TC-009, TC-041) > TC-009: Forgot-password OTP request caps at 3/hr (429) and verify locks out after 5 wrong OTPs
+[mailer] SMTP not configured — logging instead of sending:
+  From: MyGym <ermiasmuluget71@gmail.com>
+  To: member1.personal@test.local
+  Subject: 9892 is your MyGym password reset code
+  Your MyGym password reset code is 9892.
+
+It expires in 10 minutes. If you didn't request a password reset, you can ignore this email.
+
+ ❯ ../06_Automated_Testing/security/01_auth_and_security.test.ts (9 tests | 1 failed) 22392ms
+   ❯ Auth, OTP & Core Security Integration Tests (TC-002..TC-009, TC-041) (9)
+     ✓ TC-002: Valid Owner login returns JWT + user without password_hash 302ms
+     ✓ TC-003: Wrong password returns 401 13ms
+     ✓ TC-004: Guest Trainer login is denied 4ms
+     ✓ TC-005: Inactive staff login is denied with 403 4ms
+     ✓ TC-006: Active member login succeeds and inactive member login is denied 429ms
+     ✓ TC-007: Staff token rejected on /member/me and Member token rejected on /me 676ms
+     ✓ TC-008: Password change enforces min 6 chars (BVA) and verifies current password 747ms
+     ✓ TC-009: Forgot-password OTP request caps at 3/hr (429) and verify locks out after 5 wrong OTPs 2396ms
+     × TC-041: SQL injection fails safely, Helmet headers exist, and CORS respects CORS_ORIGIN 37ms
+stdout | ../06_Automated_Testing/integration/03_core_modules_integration.test.ts
+◇ injected env (8) from .env // tip: ◈ secrets for agents [www.dotenvx.com]
+
+stdout | ../06_Automated_Testing/integration/03_core_modules_integration.test.ts
+◇ injected env (0) from .env // tip: ⌁ auth for agents [www.vestauth.com]
+
+stderr | ../06_Automated_Testing/integration/03_core_modules_integration.test.ts > Core Backend Modules Integration, Black-Box & Concurrency Tests > TC-025, TC-026 & TC-029: Membership assign w/ promo, state transitions (freeze/upgrade/cancel) & QR scan toggle
+Error assigning membership: Promo code has expired
+
+ ❯ ../06_Automated_Testing/integration/03_core_modules_integration.test.ts (9 tests | 3 failed) 19796ms
+   ❯ Core Backend Modules Integration, Black-Box & Concurrency Tests (9)
+     ✓ TC-012: Branches CRUD validation and status toggle 579ms
+     ✓ TC-015: Shift schedule validateWeek rejects conflicting shifts and accepts valid template 382ms
+     ✓ TC-016: Staff leave request submission & Manager approval 605ms
+     ✓ TC-017 & TC-021: Member registration duplicate 409 & Medical Info CRUD 1514ms
+     ✓ TC-022 & TC-023 (BVA): Package peakHours overlap & Promo discount % BVA (0, 15, 15.01) 356ms
+     × TC-025, TC-026 & TC-029: Membership assign w/ promo, state transitions (freeze/upgrade/cancel) & QR scan toggle 16ms
+     × TC-027: Concurrent double-approval of freeze request must allow only 1 approval 1512ms
+     ✓ TC-033: Class booking capacity 1, waitlist & auto-promotion on cancel 944ms
+     × TC-036 & TC-037 & TC-040: Workout plans, Trainer Reviews BVA, and Revenue Report 639ms
+stdout | ../06_Automated_Testing/security/02_rbac_and_idor_security.test.ts
+◇ injected env (8) from .env // tip: ⌘ multiple files { path: ['.env.local', '.env'] }
+
+stdout | ../06_Automated_Testing/security/02_rbac_and_idor_security.test.ts
+◇ injected env (0) from .env // tip: ◈ secrets for agents [www.dotenvx.com]
+
+ ❯ ../06_Automated_Testing/security/02_rbac_and_idor_security.test.ts (11 tests | 10 failed) 18634ms
+   ❯ RBAC, Cross-Branch & Cross-Org IDOR Security Tests (11)
+     × TC-011: Non-Owner staff blocked from PUT /api/organization and POST /api/branches 346ms
+     ✓ TC-013: Manager blocked from creating Manager/Owner or editing another branch staff 16ms
+     × TC-019: Branch-locked Manager (Branch 1) blocked from Branch 2 member body-composition 10ms
+     × TC-020: Org B Owner blocked from Org A member progress-events (IDOR) 10ms
+     × TC-023: Manager cross-branch promo deactivation must return 403 AND NOT mutate DB is_active 310ms
+     × TC-028: Trainer blocked from deleting members or cancelling memberships 19ms
+     × TC-032: Member 2 (Alex BranchTwo) does NOT receive Member 3 (Alex BranchOne) private 1-on-1 session 61ms
+     × TC-034: Org B Owner blocked from Org A class attendance roster (IDOR) 7ms
+     × TC-035: Receptionist blocked from viewing trainer clients medical conditions 9ms
+     × TC-038: Non-Trainer staff (Receptionist) rejected from /api/messages/conversations 7ms
+     × TC-039: Member 2 cannot delete Member 1 push token; invalid trainer pref returns 400 654ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 14 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  ../06_Automated_Testing/security/01_auth_and_security.test.ts > Auth, OTP & Core Security Integration Tests (TC-002..TC-009, TC-041) > TC-041: SQL injection fails safely, Helmet headers exist, and CORS respects CORS_ORIGIN
+AssertionError: expected '*' not to be '*' // Object.is equality
+ ❯ ../06_Automated_Testing/security/01_auth_and_security.test.ts:176:66
+    174|     expect(healthRes.headers['x-content-type-options']).toBe('nosniff'…
+    175|     // CORS should NOT allow arbitrary untrusted origins when CORS_ORI…
+    176|     expect(healthRes.headers['access-control-allow-origin']).not.toBe(…
+       |                                                                  ^
+    177|   });
+    178| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/14]⎯
+
+ FAIL  ../06_Automated_Testing/security/02_rbac_and_idor_security.test.ts > RBAC, Cross-Branch & Cross-Org IDOR Security Tests > TC-011: Non-Owner staff blocked from PUT /api/organization and POST /api/branches
+AssertionError: expected 200 to be 403 // Object.is equality
+
+- Expected
++ Received
+
+- 403
++ 200
+
+ ❯ ../06_Automated_Testing/security/02_rbac_and_idor_security.test.ts:50:25
+     48|       .set('Authorization', `Bearer ${trainer1Tok}`)
+     49|       .send({ name: 'Hijacked Gym' });
+     50|     expect(rOrg.status).toBe(403);
+       |                         ^
+     51|
+     52|     const rBranch = await request(app)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/14]⎯
+
+ FAIL  ../06_Automated_Testing/security/02_rbac_and_idor_security.test.ts > RBAC, Cross-Branch & Cross-Org IDOR Security Tests > TC-019: Branch-locked Manager (Branch 1) blocked from Branch 2 member body-composition
+AssertionError: expected [ 403, 404 ] to include 200
+ ❯ ../06_Automated_Testing/security/02_rbac_and_idor_security.test.ts:85:24
+     83|       .get(`/api/members/${ids.member2Id}/body-composition`)
+     84|       .set('Authorization', `Bearer ${managerTok}`);
+     85|     expect([403, 404]).toContain(res.status);
+       |                        ^
+     86|   });
+     87|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/14]⎯
+
+ FAIL  ../06_Automated_Testing/security/02_rbac_and_idor_security.test.ts > RBAC, Cross-Branch & Cross-Org IDOR Security Tests > TC-020: Org B Owner blocked from Org A member progress-events (IDOR)
+AssertionError: expected [ 403, 404 ] to include 200
+ ❯ ../06_Automated_Testing/security/02_rbac_and_idor_security.test.ts:92:24
+     90|       .get(`/api/member-profile/${ids.member1Id}/progress-events`)
+     91|       .set('Authorization', `Bearer ${ownerBTok}`);
+     92|     expect([403, 404]).toContain(res.status);
+       |                        ^
+     93|   });
+     94|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/14]⎯
+
+ FAIL  ../06_Automated_Testing/security/02_rbac_and_idor_security.test.ts > RBAC, Cross-Branch & Cross-Org IDOR Security Tests > TC-023: Manager cross-branch promo deactivation must return 403 AND NOT mutate DB is_active
+AssertionError: expected +0 to be 1 // Object.is equality
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ ../06_Automated_Testing/security/02_rbac_and_idor_security.test.ts:102:31
+    100|
+    101|     const [rows]: any = await pool.query('SELECT is_active FROM promo_…
+    102|     expect(rows[0].is_active).toBe(1);
+       |                               ^
+    103|   });
+    104|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/14]⎯
+
+ FAIL  ../06_Automated_Testing/security/02_rbac_and_idor_security.test.ts > RBAC, Cross-Branch & Cross-Org IDOR Security Tests > TC-028: Trainer blocked from deleting members or cancelling memberships
+AssertionError: expected 404 to be 403 // Object.is equality
+
+- Expected
++ Received
+
+- 403
++ 404
+
+ ❯ ../06_Automated_Testing/security/02_rbac_and_idor_security.test.ts:109:25
+    107|       .delete(`/api/members/${ids.member2Id}`)
+    108|       .set('Authorization', `Bearer ${trainer1Tok}`);
+    109|     expect(mRes.status).toBe(403);
+       |                         ^
+    110|
+    111|     const cRes = await request(app)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/14]⎯
+
+ FAIL  ../06_Automated_Testing/security/02_rbac_and_idor_security.test.ts > RBAC, Cross-Branch & Cross-Org IDOR Security Tests > TC-032: Member 2 (Alex BranchTwo) does NOT receive Member 3 (Alex BranchOne) private 1-on-1 session
+AssertionError: expected { id: 900009, …(12) } to be undefined
+
+- Expected:
+undefined
+
++ Received:
+{
+  "bookedCount": 1,
+  "bookingLocked": true,
+  "branchName": "QA Bole Branch",
+  "cancellationLocked": false,
+  "capacity": 1,
+  "classDate": "2027-01-02",
+  "id": 900009,
+  "myStatus": "booked",
+  "name": "Confidential Rehab Session (Personal)",
+  "scheduleTime": "09:00 AM – 10:00 AM",
+  "startsAt": "2027-01-02T06:00:00.000Z",
+  "trainer": "QA TrainerOne",
+  "waitlistCount": 0,
+}
+
+ ❯ ../06_Automated_Testing/security/02_rbac_and_idor_security.test.ts:126:20
+    124|       String(s.name).includes('Confidential Rehab Session')
+    125|     );
+    126|     expect(leaked).toBeUndefined();
+       |                    ^
+    127|   });
+    128|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/14]⎯
+
+ FAIL  ../06_Automated_Testing/security/02_rbac_and_idor_security.test.ts > RBAC, Cross-Branch & Cross-Org IDOR Security Tests > TC-034: Org B Owner blocked from Org A class attendance roster (IDOR)
+AssertionError: expected [ 403, 404 ] to include 200
+ ❯ ../06_Automated_Testing/security/02_rbac_and_idor_security.test.ts:133:24
+    131|       .get(`/api/class-bookings/sessions/${ids.scheduleA1Id}/attendanc…
+    132|       .set('Authorization', `Bearer ${ownerBTok}`);
+    133|     expect([403, 404]).toContain(res.status);
+       |                        ^
+    134|   });
+    135|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/14]⎯
+
+ FAIL  ../06_Automated_Testing/security/02_rbac_and_idor_security.test.ts > RBAC, Cross-Branch & Cross-Org IDOR Security Tests > TC-035: Receptionist blocked from viewing trainer clients medical conditions
+AssertionError: expected 200 to be 403 // Object.is equality
+
+- Expected
++ Received
+
+- 403
++ 200
+
+ ❯ ../06_Automated_Testing/security/02_rbac_and_idor_security.test.ts:140:24
+    138|       .get(`/api/trainer-requests/trainers/${ids.trainer1Id}/clients`)
+    139|       .set('Authorization', `Bearer ${recepTok}`);
+    140|     expect(res.status).toBe(403);
+       |                        ^
+    141|   });
+    142|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/14]⎯
+
+ FAIL  ../06_Automated_Testing/security/02_rbac_and_idor_security.test.ts > RBAC, Cross-Branch & Cross-Org IDOR Security Tests > TC-038: Non-Trainer staff (Receptionist) rejected from /api/messages/conversations
+AssertionError: expected 200 to be 403 // Object.is equality
+
+- Expected
++ Received
+
+- 403
++ 200
+
+ ❯ ../06_Automated_Testing/security/02_rbac_and_idor_security.test.ts:147:24
+    145|       .get('/api/messages/conversations')
+    146|       .set('Authorization', `Bearer ${recepTok}`);
+    147|     expect(res.status).toBe(403);
+       |                        ^
+    148|   });
+    149|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/14]⎯
+
+ FAIL  ../06_Automated_Testing/security/02_rbac_and_idor_security.test.ts > RBAC, Cross-Branch & Cross-Org IDOR Security Tests > TC-039: Member 2 cannot delete Member 1 push token; invalid trainer pref returns 400
+AssertionError: expected [ 403, 404 ] to include 200
+ ❯ ../06_Automated_Testing/security/02_rbac_and_idor_security.test.ts:161:24
+    159|       .set('Authorization', `Bearer ${member2Tok}`)
+    160|       .send({ pushToken: 'ExponentPushToken[qa-member1-token]' });
+    161|     expect([403, 404]).toContain(del.status);
+       |                        ^
+    162|
+    163|     const pref = await request(app)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/14]⎯
+
+ FAIL  ../06_Automated_Testing/integration/03_core_modules_integration.test.ts > Core Backend Modules Integration, Black-Box & Concurrency Tests > TC-025, TC-026 & TC-029: Membership assign w/ promo, state transitions (freeze/upgrade/cancel) & QR scan toggle
+AssertionError: expected 500 to be less than 500
+ ❯ ../06_Automated_Testing/integration/03_core_modules_integration.test.ts:195:29
+    193|       .send({ package_id: ids.pkgStdId, payment_method: 'cash', promo_…
+    194|     expect(expPromo.status).toBeGreaterThanOrEqual(400);
+    195|     expect(expPromo.status).toBeLessThan(500);
+       |                             ^
+    196|
+    197|     // Valid assign with QA10
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/14]⎯
+
+ FAIL  ../06_Automated_Testing/integration/03_core_modules_integration.test.ts > Core Backend Modules Integration, Black-Box & Concurrency Tests > TC-027: Concurrent double-approval of freeze request must allow only 1 approval
+AssertionError: expected [ 400, 400 ] to deeply equal [ 200, 409 ]
+
+- Expected
++ Received
+
+  [
+-   200,
+-   409,
++   400,
++   400,
+  ]
+
+ ❯ ../06_Automated_Testing/integration/03_core_modules_integration.test.ts:285:22
+    283|     ]);
+    284|     const statuses = [r1.status, r2.status].sort();
+    285|     expect(statuses).toEqual([200, 409]);
+       |                      ^
+    286|
+    287|     const [freezes]: any = await pool.query('SELECT COUNT(*) AS cnt FR…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/14]⎯
+
+ FAIL  ../06_Automated_Testing/integration/03_core_modules_integration.test.ts > Core Backend Modules Integration, Black-Box & Concurrency Tests > TC-036 & TC-037 & TC-040: Workout plans, Trainer Reviews BVA, and Revenue Report
+AssertionError: expected 200 to be 400 // Object.is equality
+
+- Expected
++ Received
+
+- 400
++ 200
+
+ ❯ ../06_Automated_Testing/integration/03_core_modules_integration.test.ts:337:34
+    335|       .get('/api/my-workout-plan?weekOffset=abc')
+    336|       .set('Authorization', `Bearer ${member1Tok}`);
+    337|     expect(badWeekOffset.status).toBe(400);
+       |                                  ^
+    338|
+    339|     // Trainer Reviews BVA
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/14]⎯
+
+
+ Test Files  3 failed (3)
+      Tests  14 failed | 15 passed (29)
+   Start at  21:47:02
+   Duration  62.70s (tests 98%, import 2%)
+

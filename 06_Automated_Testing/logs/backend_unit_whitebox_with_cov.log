@@ -1,0 +1,231 @@
+
+ RUN  v5.1.2 /home/ermi/gym_managment/backend
+      Coverage enabled with v8
+
+stdout | ../06_Automated_Testing/unit/backend/class_bookings_parsers.whitebox.test.ts
+◇ injected env (17) from .env // tip: ⌘ custom filepath { path: '/custom/path/.env' }
+
+ ❯ ../06_Automated_Testing/unit/backend/class_bookings_parsers.whitebox.test.ts (6 tests | 2 failed) 17ms
+   ❯ White-Box CFG Tests: parseSessionStart & parseSessionEnd (TC-031) (6)
+     ✓ parseSessionStart (3)
+       ✓ parses standard AM and PM range strings 3ms
+       ✓ handles 12 AM (midnight = 0) and 12 PM (noon = 12) 0ms
+       ✓ returns null on malformed date, malformed time, or out-of-range hour/minute 0ms
+     ❯ parseSessionEnd (3)
+       ✓ parses explicit end time across AM/PM and 12 AM/PM boundaries 0ms
+       × falls back to start + 1 hour when no explicit valid end time exists 9ms
+       × returns null when neither start nor end can be parsed or bounds invalid 1ms
+ ❯ ../06_Automated_Testing/unit/backend/memberships_status.whitebox.test.ts (9 tests | 1 failed) 16ms
+   ❯ White-Box CFG & Basis Path Tests: computeMembershipStatus (TC-024) (9)
+     ✓ Path 1: Cancelled membership always returns status "cancelled" regardless of active dates or freezes 3ms
+     ✓ Path 2: Open freeze (endDate === null, started <= today) returns "frozen" and extends coveredThrough 0ms
+     ✓ Path 3: Closed freeze covering today (endDate >= today) returns "frozen" 0ms
+     × Path 4: Future freeze (startDate > today) does NOT trigger frozen and contributes 0 frozen days 8ms
+     ✓ Path 5: Future open freeze (startDate > today, endDate === null) yields negative diff -> clamped to 0 days 0ms
+     ✓ Path 6: Active membership with past closed freeze extends coveredThrough accurately 0ms
+     ✓ Path 7: Boundary exact last valid day (today === coveredThrough) is still "active" 0ms
+     ✓ Path 8: One day past coveredThrough returns "expired" 0ms
+     ✓ Timezone Boundary (Addis Ababa UTC+3): 21:30 UTC on Aug 10 is 00:30 Aug 11 in gym timezone 0ms
+stdout | ../06_Automated_Testing/unit/backend/utils_and_middleware.unit.test.ts
+◇ injected env (17) from .env // tip: ⌘ suppress logs { quiet: true }
+
+ ✓ ../06_Automated_Testing/unit/backend/utils_and_middleware.unit.test.ts (10 tests) 22ms
+stdout | ../06_Automated_Testing/unit/backend/progress_service.whitebox.test.ts
+◇ injected env (17) from .env // tip: ⌘ enable debugging { debug: true }
+
+ ✓ ../06_Automated_Testing/unit/backend/progress_service.whitebox.test.ts (9 tests) 8ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  ../06_Automated_Testing/unit/backend/class_bookings_parsers.whitebox.test.ts > White-Box CFG Tests: parseSessionStart & parseSessionEnd (TC-031) > parseSessionEnd > falls back to start + 1 hour when no explicit valid end time exists
+AssertionError: expected 8 to be 9 // Object.is equality
+
+- Expected
++ Received
+
+- 9
++ 8
+
+ ❯ ../06_Automated_Testing/unit/backend/class_bookings_parsers.whitebox.test.ts:56:38
+     54|     it('falls back to start + 1 hour when no explicit valid end time e…
+     55|       const singleTime = parseSessionEnd('2026-09-15', '08:30 AM');
+     56|       expect(singleTime?.getHours()).toBe(9);
+       |                                      ^
+     57|       expect(singleTime?.getMinutes()).toBe(30);
+     58|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  ../06_Automated_Testing/unit/backend/class_bookings_parsers.whitebox.test.ts > White-Box CFG Tests: parseSessionStart & parseSessionEnd (TC-031) > parseSessionEnd > returns null when neither start nor end can be parsed or bounds invalid
+AssertionError: expected null to deeply equal 2026-09-15T07:00:00.000Z
+
+- Expected:
+2026-09-15T07:00:00.000Z
+
++ Received:
+null
+
+ ❯ ../06_Automated_Testing/unit/backend/class_bookings_parsers.whitebox.test.ts:66:68
+     64|     it('returns null when neither start nor end can be parsed or bound…
+     65|       expect(parseSessionEnd('2026-09-15', 'Morning')).toBeNull();
+     66|       expect(parseSessionEnd('2026-09-15', '09:00 AM - 13:00 PM')).toE…
+       |                                                                    ^
+     67|         new Date(2026, 8, 15, 10, 0, 0, 0)
+     68|       ); // falls back to start + 1h
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  ../06_Automated_Testing/unit/backend/memberships_status.whitebox.test.ts > White-Box CFG & Basis Path Tests: computeMembershipStatus (TC-024) > Path 4: Future freeze (startDate > today) does NOT trigger frozen and contributes 0 frozen days
+AssertionError: expected '2026-09-05' to be '2026-08-30' // Object.is equality
+
+Expected: "2026-08-30"
+Received: "2026-09-05"
+
+ ❯ ../06_Automated_Testing/unit/backend/memberships_status.whitebox.test.ts:56:44
+     54|     );
+     55|     expect(res.status).toBe('active');
+     56|     expect(formatDate(res.coveredThrough)).toBe('2026-08-30');
+       |                                            ^
+     57|   });
+     58|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  2 failed | 2 passed (4)
+      Tests  3 failed | 31 passed (34)
+   Start at  22:03:44
+   Duration  1.71s (import 49%, worker 24%, tests 17%, transform 10%)
+
+    Isolate  4 workers spawned · ~106ms startup each (spawn + environment, per file)
+             at least ~318ms faster with isolate: false — reuses workers across files instead of one per file
+
+ % Coverage report from v8
+-------------------|---------|----------|---------|---------|-------------------
+File               | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+-------------------|---------|----------|---------|---------|-------------------
+All files          |    3.23 |     3.63 |    5.62 |    2.93 |                   
+ src               |       0 |        0 |       0 |       0 |                   
+  app.ts           |       0 |        0 |       0 |       0 | 37-98             
+ src/config        |      80 |       50 |      50 |      80 |                   
+  database.ts      |      75 |      100 |       0 |      75 | 20                
+  env.ts           |   83.33 |       50 |     100 |   83.33 | 7                 
+ src/jobs          |       0 |      100 |       0 |       0 |                   
+  index.ts         |       0 |      100 |       0 |       0 | 9-13              
+ src/middleware    |   82.22 |     92.3 |     100 |   82.22 |                   
+  auth.ts          |   91.66 |       90 |     100 |   91.66 | 21,77-85          
+  branchScope.ts   |     100 |      100 |     100 |     100 |                   
+  upload.ts        |       0 |      100 |     100 |       0 | 1-22              
+ ...les/attendance |       0 |        0 |       0 |       0 |                   
+  ...controller.ts |       0 |        0 |       0 |       0 | 15-174            
+  ...nce.routes.ts |       0 |      100 |     100 |       0 | 14-30             
+  ...ce.service.ts |       0 |        0 |       0 |       0 | 14-241            
+ src/modules/auth  |       0 |        0 |       0 |       0 |                   
+  ...controller.ts |       0 |        0 |       0 |       0 | 22-305            
+  auth.routes.ts   |       0 |      100 |     100 |       0 | 15-32             
+  auth.service.ts  |       0 |        0 |       0 |       0 | 13-517            
+ ...s/body-records |       0 |        0 |       0 |       0 |                   
+  ...controller.ts |       0 |        0 |       0 |       0 | 19-300            
+  ...rds.routes.ts |       0 |      100 |     100 |       0 | 17-32             
+  ...ds.service.ts |       0 |        0 |       0 |       0 | 16-342            
+ ...dules/branches |       0 |        0 |       0 |       0 |                   
+  ...controller.ts |       0 |        0 |       0 |       0 | 6-207             
+  ...hes.routes.ts |       0 |      100 |     100 |       0 | 5-10              
+ ...class-bookings |   14.94 |    16.81 |    7.14 |    12.9 |                   
+  ...controller.ts |       0 |        0 |       0 |       0 | 13-104            
+  ...ngs.routes.ts |       0 |      100 |     100 |       0 | 13-22             
+  ...gs.service.ts |   19.11 |    18.31 |    9.52 |   16.66 | 27-41,100-688     
+ ...ules/exercises |       0 |        0 |       0 |       0 |                   
+  ...controller.ts |       0 |        0 |       0 |       0 | 7-60              
+  ...ses.routes.ts |       0 |      100 |     100 |       0 | 8-12              
+  ...es.service.ts |       0 |        0 |       0 |       0 | 31-111            
+ ...leave-requests |       0 |        0 |       0 |       0 |                   
+  ...controller.ts |       0 |        0 |       0 |       0 | 12-202            
+  ...sts.routes.ts |       0 |      100 |     100 |       0 | 11-20             
+  ...ts.service.ts |       0 |        0 |       0 |       0 | 11-254            
+ ...odules/medical |       0 |        0 |       0 |       0 |                   
+  ...controller.ts |       0 |        0 |       0 |       0 | 5-68              
+  ...cal.routes.ts |       0 |      100 |     100 |       0 | 5-8               
+  ...al.service.ts |       0 |        0 |       0 |       0 | 13-166            
+ ...member-profile |   15.86 |    18.29 |   14.28 |   11.38 |                   
+  ...controller.ts |       0 |        0 |       0 |       0 | 12-276            
+  ...ile.routes.ts |       0 |      100 |     100 |       0 | 13-21             
+  ...le.service.ts |       0 |        0 |       0 |       0 | 51-290            
+  ...ss.service.ts |   40.56 |    59.72 |   29.41 |   33.73 | ...,71-80,104-286 
+ ...odules/members |       0 |        0 |       0 |       0 |                   
+  ...controller.ts |       0 |        0 |       0 |       0 | 10-270            
+  ...ers.routes.ts |       0 |      100 |     100 |       0 | 5-13              
+  ...rs.service.ts |       0 |        0 |       0 |       0 | 86-416            
+ ...es/memberships |    5.54 |      4.2 |   18.51 |    5.33 |                   
+  ...controller.ts |       0 |        0 |       0 |       0 | 28-650            
+  ...ips.routes.ts |       0 |      100 |     100 |       0 | 27-64             
+  ...ps.service.ts |       0 |        0 |       0 |       0 | 48-1433           
+  ...ips.status.ts |     100 |      100 |     100 |     100 |                   
+ ...dules/messages |       0 |        0 |       0 |       0 |                   
+  ...controller.ts |       0 |        0 |       0 |       0 | 14-174            
+  ...ges.routes.ts |       0 |      100 |     100 |       0 | 12-21             
+  ...es.service.ts |       0 |        0 |       0 |       0 | 17-375            
+ .../notifications |       0 |        0 |       0 |       0 |                   
+  ...controller.ts |       0 |        0 |       0 |       0 | 17-193            
+  ...ons.routes.ts |       0 |      100 |     100 |       0 | 15-31             
+  ...ns.service.ts |       0 |        0 |       0 |       0 | 30-918            
+  ...on.service.ts |       0 |        0 |       0 |       0 | 23-164            
+ ...s/organization |       0 |        0 |       0 |       0 |                   
+  ...controller.ts |       0 |        0 |       0 |       0 | 5-63              
+  ...ion.routes.ts |       0 |      100 |     100 |       0 | 5-9               
+  ...on.service.ts |       0 |        0 |       0 |       0 | 33-167            
+ ...dules/packages |       0 |        0 |       0 |       0 |                   
+  ...controller.ts |       0 |        0 |       0 |       0 | 13-255            
+  ...ges.routes.ts |       0 |      100 |     100 |       0 | 12-21             
+  ...es.service.ts |       0 |        0 |       0 |       0 | 14-198            
+ ...es/promo-codes |       0 |        0 |       0 |       0 |                   
+  ...controller.ts |       0 |        0 |       0 |       0 | 11-172            
+  ...des.routes.ts |       0 |      100 |     100 |       0 | 10-15             
+  ...es.service.ts |       0 |        0 |       0 |       0 | 6-137             
+ ...ules/schedules |       0 |        0 |       0 |       0 |                   
+  ...controller.ts |       0 |        0 |       0 |       0 | 7-181             
+  ...les.routes.ts |       0 |      100 |     100 |       0 | 10-15             
+  ...es.service.ts |       0 |        0 |       0 |       0 | 34-227            
+ ...shift-schedule |       0 |        0 |       0 |       0 |                   
+  ...controller.ts |       0 |        0 |       0 |       0 | 13-196            
+  ...ule.routes.ts |       0 |      100 |     100 |       0 | 9-16              
+  ...le.service.ts |       0 |        0 |       0 |       0 | 15-242            
+ src/modules/staff |       0 |        0 |       0 |       0 |                   
+  ...controller.ts |       0 |        0 |       0 |       0 | 16-394            
+  staff.routes.ts  |       0 |      100 |     100 |       0 | 5-18              
+  staff.service.ts |       0 |        0 |       0 |       0 | 10-548            
+ ...aff-attendance |       0 |        0 |       0 |       0 |                   
+  ...controller.ts |       0 |        0 |       0 |       0 | 13-97             
+  ...nce.routes.ts |       0 |      100 |     100 |       0 | 12-23             
+  ...ce.service.ts |       0 |        0 |       0 |       0 | 11-192            
+ ...iner-dashboard |       0 |        0 |       0 |       0 |                   
+  ...controller.ts |       0 |        0 |       0 |       0 | 14-258            
+  ...ard.routes.ts |       0 |      100 |     100 |       0 | 14-24             
+  ...rd.service.ts |       0 |        0 |       0 |       0 | 16-313            
+ ...er-performance |       0 |        0 |       0 |       0 |                   
+  ...ry.service.ts |       0 |        0 |       0 |       0 | 29-38             
+  ...controller.ts |       0 |        0 |       0 |       0 | 12-94             
+  ...nce.routes.ts |       0 |      100 |     100 |       0 | 5-8               
+  ...ce.service.ts |       0 |        0 |       0 |       0 | 45-437            
+ ...rainer-profile |       0 |        0 |       0 |       0 |                   
+  ...controller.ts |       0 |        0 |       0 |       0 | 12-193            
+  ...ile.routes.ts |       0 |      100 |     100 |       0 | 13-25             
+  ...le.service.ts |       0 |        0 |       0 |       0 | 13-583            
+ ...ainer-requests |       0 |        0 |       0 |       0 |                   
+  ...controller.ts |       0 |        0 |       0 |       0 | 17-253            
+  ...sts.routes.ts |       0 |      100 |     100 |       0 | 14-26             
+  ...ts.service.ts |       0 |        0 |       0 |       0 | 16-397            
+ ...rainer-reviews |       0 |        0 |       0 |       0 |                   
+  ...controller.ts |       0 |        0 |       0 |       0 | 9-99              
+  ...ews.routes.ts |       0 |      100 |     100 |       0 | 5-14              
+  ...ws.service.ts |       0 |        0 |       0 |       0 | 39-170            
+ .../workout-plans |       0 |        0 |       0 |       0 |                   
+  ...controller.ts |       0 |        0 |       0 |       0 | 20-425            
+  ...ans.routes.ts |       0 |      100 |     100 |       0 | 19-38             
+  ...ns.service.ts |       0 |        0 |       0 |       0 | 5-1060            
+ src/utils         |   65.78 |    43.33 |   81.81 |   67.56 |                   
+  mailer.ts        |       0 |        0 |       0 |       0 | 14-65             
+  qrToken.ts       |     100 |      100 |     100 |     100 |                   
+  rateLimit.ts     |   81.25 |       70 |     100 |   86.66 | 27-28             
+  roleEmail.ts     |     100 |      100 |     100 |     100 |                   
+-------------------|---------|----------|---------|---------|-------------------
