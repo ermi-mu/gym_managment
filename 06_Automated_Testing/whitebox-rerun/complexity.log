@@ -1,0 +1,16 @@
+/home/latexjo/Documents/Testing/MyGym-Testing/evidence/whitebox-rerun/backend/src/modules/class-bookings/class-bookings.service.ts
+   53:8   warning  Function 'parseSessionStart' has a complexity of 12. Maximum allowed is 0               complexity
+   74:8   warning  Function 'parseSessionEnd' has a complexity of 15. Maximum allowed is 0                 complexity
+/home/latexjo/Documents/Testing/MyGym-Testing/evidence/whitebox-rerun/backend/src/modules/member-profile/progress.service.ts
+   14:8   warning  Function 'getUnlockedMilestones' has a complexity of 8. Maximum allowed is 0         complexity
+/home/latexjo/Documents/Testing/MyGym-Testing/evidence/whitebox-rerun/backend/src/modules/memberships/memberships.status.ts
+   87:1   warning  Function 'frozenDays' has a complexity of 4. Maximum allowed is 0               complexity
+   98:1   warning  Function 'isActiveFreeze' has a complexity of 3. Maximum allowed is 0           complexity
+  116:8   warning  Function 'computeMembershipStatus' has a complexity of 5. Maximum allowed is 0  complexity
+/home/latexjo/Documents/Testing/MyGym-Testing/evidence/whitebox-rerun/before-fix/class-bookings.service.ts
+   54:8   warning  Function 'parseSessionStart' has a complexity of 12. Maximum allowed is 0               complexity
+   75:8   warning  Function 'parseSessionEnd' has a complexity of 14. Maximum allowed is 0                 complexity
+/home/latexjo/Documents/Testing/MyGym-Testing/evidence/whitebox-rerun/before-fix/memberships.status.ts
+   88:1   warning  Function 'frozenDays' has a complexity of 3. Maximum allowed is 0               complexity
+   96:1   warning  Function 'isActiveFreeze' has a complexity of 3. Maximum allowed is 0           complexity
+  114:8   warning  Function 'computeMembershipStatus' has a complexity of 5. Maximum allowed is 0  complexity

@@ -59,7 +59,18 @@ All QA activities—from static analysis and automated regression to evidence co
 
 ---
 
-## Primary PDF, Word & Excel Deliverables (`11_Final_Deliverables/`)
+## Primary PDF, Word, Excel & Presentation Deliverables (`11_Final_Deliverables/`)
+
+### v1.1 Submission Package (2026-12-31)
+
+| Deliverable | Format | Description |
+|---|---|---|
+| [`01_Test_Plan.pdf`](11_Final_Deliverables/01_Test_Plan.pdf) | PDF / DOCX | IEEE 829 Software Test Plan v1.1 (16 sections; adds Chapter 3 criteria, next-cycle effort estimate, `TC-053`, and Dec 31 recheck) |
+| [`02_Test_Suite.xlsx`](11_Final_Deliverables/02_Test_Suite.xlsx) | Excel (`.xlsx`) | 14-sheet test suite workbook (`22` scenarios, `53` cases, traceability, manual testing, live retest, `26` defects including `DEF-026`) |
+| [`03_Test_Report.pdf`](11_Final_Deliverables/03_Test_Report.pdf) | PDF / DOCX | Final Test Report (`53` planned / `52` executed / `1` blocked, `49/52` pass rate, security/performance, whitebox rerun, ISO 9126) |
+| [`04_Presentation.pptx`](11_Final_Deliverables/04_Presentation.pptx) | PowerPoint (`.pptx`) | 14-slide project presentation with speaker notes |
+
+### v1.0 Comprehensive Documentation & Workbooks (2026-12-30)
 
 | Deliverable | Format | Description |
 |---|---|---|
@@ -70,6 +81,21 @@ All QA activities—from static analysis and automated regression to evidence co
 | [`MyGym_QA_Workbooks.xlsx`](11_Final_Deliverables/MyGym_QA_Workbooks.xlsx) | Excel (`.xlsx`) | 6-sheet workbook: `Summary_Dashboard`, `Test_Cases`, `Traceability_Matrix`, `Defect_Register`, `Team_Allocation`, `Quality_Metrics_ISO9126` |
 
 *(A copy of the SRS PDF is also available at [`01_Project_Analysis/MyGym_SRS_Software_Requirements_Specification.pdf`](01_Project_Analysis/MyGym_SRS_Software_Requirements_Specification.pdf).)*
+
+---
+
+## Run the Standalone White-Box Tests (`06_Automated_Testing/whitebox-rerun/`)
+
+A standalone Vitest harness using recovered module sources is included in `06_Automated_Testing/whitebox-rerun/` and wired directly to `06_Automated_Testing/unit/` (including `extra_paths.whitebox.test.ts` with `DEF-026` as an expected failure):
+
+```bash
+cd 06_Automated_Testing/whitebox-rerun
+npm install
+npm test                  # fixed code: all pass; DEF-026 is marked as an expected failure
+npm run test:before-fix   # DEF-004 and DEF-005 put back: 3 tests fail
+```
+
+*(Note: API, browser E2E, and performance tests require the full application and MySQL test database; their execution logs and scripts remain in `06_Automated_Testing/`, `04_Black_Box_Testing/`, and `08_Security_Performance_Testing/`.)*
 
 ---
 

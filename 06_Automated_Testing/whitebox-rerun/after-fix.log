@@ -1,0 +1,83 @@
+
+ RUN  v5.1.2 /home/latexjo/Documents/Testing/MyGym-Testing/evidence/whitebox-rerun
+      Coverage enabled with v8
+
+ ✓ |backend| tests/unit/backend/memberships_status.whitebox.test.ts > White-Box CFG & Basis Path Tests: computeMembershipStatus (TC-024) > Path 1: Cancelled membership always returns status "cancelled" regardless of active dates or freezes 4ms
+ ✓ |backend| tests/unit/backend/memberships_status.whitebox.test.ts > White-Box CFG & Basis Path Tests: computeMembershipStatus (TC-024) > Path 2: Open freeze (endDate === null, started <= today) returns "frozen" and extends coveredThrough 0ms
+ ✓ |backend| tests/unit/backend/memberships_status.whitebox.test.ts > White-Box CFG & Basis Path Tests: computeMembershipStatus (TC-024) > Path 3: Closed freeze covering today (endDate >= today) returns "frozen" 0ms
+ ✓ |backend| tests/unit/backend/memberships_status.whitebox.test.ts > White-Box CFG & Basis Path Tests: computeMembershipStatus (TC-024) > Path 4: Future freeze (startDate > today) does NOT trigger frozen and contributes 0 frozen days 0ms
+ ✓ |backend| tests/unit/backend/memberships_status.whitebox.test.ts > White-Box CFG & Basis Path Tests: computeMembershipStatus (TC-024) > Path 5: Future open freeze (startDate > today, endDate === null) yields negative diff -> clamped to 0 days 0ms
+ ✓ |backend| tests/unit/backend/memberships_status.whitebox.test.ts > White-Box CFG & Basis Path Tests: computeMembershipStatus (TC-024) > Path 6: Active membership with past closed freeze extends coveredThrough accurately 0ms
+ ✓ |backend| tests/unit/backend/memberships_status.whitebox.test.ts > White-Box CFG & Basis Path Tests: computeMembershipStatus (TC-024) > Path 7: Boundary exact last valid day (today === coveredThrough) is still "active" 0ms
+ ✓ |backend| tests/unit/backend/memberships_status.whitebox.test.ts > White-Box CFG & Basis Path Tests: computeMembershipStatus (TC-024) > Path 8: One day past coveredThrough returns "expired" 0ms
+ ✓ |backend| tests/unit/backend/memberships_status.whitebox.test.ts > White-Box CFG & Basis Path Tests: computeMembershipStatus (TC-024) > Timezone Boundary (Addis Ababa UTC+3): 21:30 UTC on Aug 10 is 00:30 Aug 11 in gym timezone 0ms
+ ✓ |backend| tests/unit/backend/progress_service.whitebox.test.ts > White-Box Tests: progress.service pure calculations (TC-018) > getUnlockedMilestones (all 7 threshold branches) > returns empty array when progress <= 0 3ms
+ ✓ |backend| tests/unit/backend/progress_service.whitebox.test.ts > White-Box Tests: progress.service pure calculations (TC-018) > getUnlockedMilestones (all 7 threshold branches) > unlocks progressively across exact boundary thresholds 1ms
+ ✓ |backend| tests/unit/backend/progress_service.whitebox.test.ts > White-Box Tests: progress.service pure calculations (TC-018) > computeProgressPercent > returns null when start or target is null 0ms
+ ✓ |backend| tests/unit/backend/progress_service.whitebox.test.ts > White-Box Tests: progress.service pure calculations (TC-018) > computeProgressPercent > returns 0 when current is null 0ms
+ ✓ |backend| tests/unit/backend/progress_service.whitebox.test.ts > White-Box Tests: progress.service pure calculations (TC-018) > computeProgressPercent > handles start === target edge case 0ms
+ ✓ |backend| tests/unit/backend/progress_service.whitebox.test.ts > White-Box Tests: progress.service pure calculations (TC-018) > computeProgressPercent > computes weight-loss & weight-gain progress and clamps to 0..100 0ms
+ ✓ |backend| tests/unit/backend/progress_service.whitebox.test.ts > White-Box Tests: progress.service pure calculations (TC-018) > BMI & progress color status > computes BMI with rounding and guards invalid inputs 0ms
+ ✓ |backend| tests/unit/backend/progress_service.whitebox.test.ts > White-Box Tests: progress.service pure calculations (TC-018) > BMI & progress color status > categorizes BMI across boundaries 0ms
+ ✓ |backend| tests/unit/backend/progress_service.whitebox.test.ts > White-Box Tests: progress.service pure calculations (TC-018) > BMI & progress color status > determines color status (green/yellow/red) 0ms
+ ✓ |backend| tests/unit/backend/class_bookings_parsers.whitebox.test.ts > White-Box CFG Tests: parseSessionStart & parseSessionEnd (TC-031) > parseSessionStart > parses standard AM and PM range strings 4ms
+ ✓ |backend| tests/unit/backend/class_bookings_parsers.whitebox.test.ts > White-Box CFG Tests: parseSessionStart & parseSessionEnd (TC-031) > parseSessionStart > handles 12 AM (midnight = 0) and 12 PM (noon = 12) 0ms
+ ✓ |backend| tests/unit/backend/class_bookings_parsers.whitebox.test.ts > White-Box CFG Tests: parseSessionStart & parseSessionEnd (TC-031) > parseSessionStart > returns null on malformed date, malformed time, or out-of-range hour/minute 0ms
+ ✓ |backend| tests/unit/backend/class_bookings_parsers.whitebox.test.ts > White-Box CFG Tests: parseSessionStart & parseSessionEnd (TC-031) > parseSessionEnd > parses explicit end time across AM/PM and 12 AM/PM boundaries 1ms
+ ✓ |backend| tests/unit/backend/class_bookings_parsers.whitebox.test.ts > White-Box CFG Tests: parseSessionStart & parseSessionEnd (TC-031) > parseSessionEnd > falls back to start + 1 hour when no explicit valid end time exists 1ms
+ ✓ |backend| tests/unit/backend/class_bookings_parsers.whitebox.test.ts > White-Box CFG Tests: parseSessionStart & parseSessionEnd (TC-031) > parseSessionEnd > returns null when neither start nor end can be parsed or bounds invalid 1ms
+ ✓ |backend| tests/unit/backend/extra_paths.whitebox.test.ts > Extra white-box paths: computeMembershipStatus (TC-024) > Path 9: a freeze whose end is before its start adds 0 days 3ms
+ ✓ |backend| tests/unit/backend/extra_paths.whitebox.test.ts > Extra white-box paths: computeMembershipStatus (TC-024) > Path 10: two past freezes are added together (loop runs twice) 0ms
+ ✓ |backend| tests/unit/backend/extra_paths.whitebox.test.ts > Extra white-box paths: parseSessionEnd (TC-031) > Path 8: a normal AM end time is read as is 1ms
+ ✓ |backend| tests/unit/backend/extra_paths.whitebox.test.ts > Extra white-box paths: parseSessionEnd (TC-031) > DEF-026: a class that ends at 12:00 AM must end after it starts 5ms
+ ✓ |backend| tests/unit/backend/utils_and_middleware.unit.test.ts > Unit Tests: Backend Utils & Middleware (TC-010, TC-007) > roleEmail.ts > maps known roles to expected domains and returns null for unknown 3ms
+ ✓ |backend| tests/unit/backend/utils_and_middleware.unit.test.ts > Unit Tests: Backend Utils & Middleware (TC-010, TC-007) > roleEmail.ts > validates local parts and builds lowercased role emails 1ms
+ ✓ |backend| tests/unit/backend/utils_and_middleware.unit.test.ts > Unit Tests: Backend Utils & Middleware (TC-010, TC-007) > roleEmail.ts > checks domain matching and role rules 0ms
+ ✓ |backend| tests/unit/backend/utils_and_middleware.unit.test.ts > Unit Tests: Backend Utils & Middleware (TC-010, TC-007) > FixedWindowRateLimiter > allows up to maxHits within window, blocks excess, and resets after window expires 3ms
+ ✓ |backend| tests/unit/backend/utils_and_middleware.unit.test.ts > Unit Tests: Backend Utils & Middleware (TC-010, TC-007) > generateQrToken > issues distinct 64-character hex tokens 1ms
+ ✓ |backend| tests/unit/backend/utils_and_middleware.unit.test.ts > Unit Tests: Backend Utils & Middleware (TC-010, TC-007) > effectiveBranchId > locks branch-scoped staff to token branchId and ignores requestedBranchId 0ms
+ ✓ |backend| tests/unit/backend/utils_and_middleware.unit.test.ts > Unit Tests: Backend Utils & Middleware (TC-010, TC-007) > effectiveBranchId > allows Owner (branchId null) to filter by valid positive integer or return undefined 0ms
+ ✓ |backend| tests/unit/backend/utils_and_middleware.unit.test.ts > Unit Tests: Backend Utils & Middleware (TC-010, TC-007) > auth middleware (requireAuth, requireAnyAuth, requireMemberAuth) > rejects missing or invalid Bearer tokens with 401 3ms
+ ✓ |backend| tests/unit/backend/utils_and_middleware.unit.test.ts > Unit Tests: Backend Utils & Middleware (TC-010, TC-007) > auth middleware (requireAuth, requireAnyAuth, requireMemberAuth) > blocks Member JWT on requireAuth and Staff JWT on requireMemberAuth (403) 4ms
+ ✓ |backend| tests/unit/backend/utils_and_middleware.unit.test.ts > Unit Tests: Backend Utils & Middleware (TC-010, TC-007) > auth middleware (requireAuth, requireAnyAuth, requireMemberAuth) > allows both Staff and Member JWTs on requireAnyAuth and attaches req.authUser 1ms
+ ✓ |frontend| tests/unit/frontend/frontend_libs.unit.test.ts > Frontend Lib Unit Tests (TC-042) > permissions.ts > enforces exact RBAC route access per role and fails closed for Guest Trainer / unknown 2ms
+ ✓ |frontend| tests/unit/frontend/frontend_libs.unit.test.ts > Frontend Lib Unit Tests (TC-042) > membership.ts > computes renewal eligibility within 7 days or expired 0ms
+ ✓ |frontend| tests/unit/frontend/frontend_libs.unit.test.ts > Frontend Lib Unit Tests (TC-042) > membership.ts > formats labels, times, access windows, prices, durations, and package groups 11ms
+ ✓ |frontend| tests/unit/frontend/frontend_libs.unit.test.ts > Frontend Lib Unit Tests (TC-042) > format.ts > formats date-only strings without timezone shift and renders invalid input safely 5ms
+ ✓ |frontend| tests/unit/frontend/frontend_libs.unit.test.ts > Frontend Lib Unit Tests (TC-042) > apiError.ts > maps ApiError, AxiosError, and network errors to user-friendly strings 1ms
+ ✓ |frontend| tests/unit/frontend/frontend_libs.unit.test.ts > Frontend Lib Unit Tests (TC-042) > apiError.ts > dispatches SESSION_EXPIRED_EVENT once when token exists and endpoint is not login 2ms
+ ✓ |frontend| tests/unit/frontend/frontend_libs.unit.test.ts > Frontend Lib Unit Tests (TC-042) > offlineWorkoutStorage.ts > caches workout plans and manages offline action queue per user 1ms
+
+ Test Files  6 passed (6)
+      Tests  44 passed | 1 expected fail (45)
+   Start at  14:41:25
+   Duration  780ms (environment 39%, import 20%, transform 19%, worker 14%, tests 8%)
+
+ % Coverage report from v8
+-------------------|---------|----------|---------|---------|-------------------
+File               | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+-------------------|---------|----------|---------|---------|-------------------
+All files          |   49.52 |    43.92 |   61.94 |   49.11 |                   
+ ...src/middleware |    92.5 |     92.3 |     100 |    92.5 |                   
+  auth.ts          |   91.66 |       90 |     100 |   91.66 | 21,77-85          
+ ...class-bookings |   19.51 |     19.6 |    9.52 |   17.52 |                   
+  ...gs.service.ts |   19.51 |     19.6 |    9.52 |   17.52 | 27-41,103-694     
+ ...member-profile |   40.56 |    59.72 |   29.41 |   33.73 |                   
+  ...ss.service.ts |   40.56 |    59.72 |   29.41 |   33.73 | ...,71-80,104-286 
+ backend/src/utils |   89.28 |    81.25 |     100 |   92.59 |                   
+  rateLimit.ts     |   81.25 |       70 |     100 |   86.66 | 27-28             
+ frontend/src/lib  |   59.53 |    49.13 |   74.46 |   62.63 |                   
+  apiError.ts      |      58 |    45.45 |   66.66 |   58.97 | 70,72-102         
+  format.ts        |    64.1 |    57.14 |   57.14 |   72.72 | 79-99             
+  membership.ts    |   85.71 |    76.66 |   81.25 |   83.78 | 122-143           
+  ...outStorage.ts |   39.68 |       30 |    87.5 |   44.64 | ...,83-84,106-148 
+  permissions.ts   |   91.66 |       75 |     100 |     100 | 87-88             
+  utils.ts         |   22.22 |       25 |   33.33 |      25 | 5,21-25           
+-------------------|---------|----------|---------|---------|-------------------
+
+=============================== Coverage summary ===============================
+Statements   : 49.52% ( 315/636 )
+Branches     : 43.92% ( 224/510 )
+Functions    : 61.94% ( 70/113 )
+Lines        : 49.11% ( 278/566 )
+================================================================================

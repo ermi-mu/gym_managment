@@ -8,7 +8,10 @@ Thumbs.db
 *.log
 !04_Black_Box_Testing/*.log
 !06_Automated_Testing/logs/*.log
+!06_Automated_Testing/whitebox-rerun/*.log
 !08_Security_Performance_Testing/*.log
+
+node_modules/
 
 .env
 .env.local
@@ -21,6 +24,8 @@ Thumbs.db
 coverage/
 !06_Automated_Testing/coverage/
 !06_Automated_Testing/coverage/**
+!06_Automated_Testing/whitebox-rerun/coverage/
+!06_Automated_Testing/whitebox-rerun/coverage/**
 
 CLAUDE.md
 
