@@ -74,13 +74,11 @@ All QA activities—from static analysis and automated regression to evidence co
 
 | Deliverable | Format | Description |
 |---|---|---|
-| [`MyGym_SRS_Software_Requirements_Specification.pdf`](11_Final_Deliverables/MyGym_SRS_Software_Requirements_Specification.pdf) | PDF / DOCX | Complete SRS (`FR-001`–`FR-030`, `NFR-001`–`NFR-016`), System Architecture, Modules, 53-Table DB Analysis, 147 API Endpoints, Roles & Permissions |
+| [`MyGym_SRS_Software_Requirements_Specification.pdf`](MyGym_SRS_Software_Requirements_Specification.pdf) | PDF / DOCX | Complete SRS (`FR-001`–`FR-030`, `NFR-001`–`NFR-016`), System Architecture, Modules, 53-Table DB Analysis, 147 API Endpoints, Roles & Permissions (placed at repository root) |
 | [`MyGym_IEEE829_Test_Plan_and_Analysis.pdf`](11_Final_Deliverables/MyGym_IEEE829_Test_Plan_and_Analysis.pdf) | PDF / DOCX | Complete 16-section IEEE 829 Software Test Plan & 52-Case Execution Matrix |
 | [`MyGym_Complete_QA_Final_Report.pdf`](11_Final_Deliverables/MyGym_Complete_QA_Final_Report.pdf) | PDF / DOCX | Executive Summary, Test Results, Security/Performance Analysis, Defect Summary, ISO 9126 Score & Release Recommendation |
 | [`MyGym_Testing_Technical_Reports.pdf`](11_Final_Deliverables/MyGym_Testing_Technical_Reports.pdf) | PDF / DOCX | Consolidated Black-Box, White-Box CFG, Automated, Manual, Security/Perf, Defect Register, ISO 9126 & Individual Tester Reports |
 | [`MyGym_QA_Workbooks.xlsx`](11_Final_Deliverables/MyGym_QA_Workbooks.xlsx) | Excel (`.xlsx`) | 6-sheet workbook: `Summary_Dashboard`, `Test_Cases`, `Traceability_Matrix`, `Defect_Register`, `Team_Allocation`, `Quality_Metrics_ISO9126` |
-
-*(A copy of the SRS PDF is also available at [`01_Project_Analysis/MyGym_SRS_Software_Requirements_Specification.pdf`](01_Project_Analysis/MyGym_SRS_Software_Requirements_Specification.pdf).)*
 
 ---
 
@@ -104,7 +102,7 @@ npm run test:before-fix   # DEF-004 and DEF-005 put back: 3 tests fail
 | Directory | Contents |
 |---|---|
 | `00_Test_Documentation_IEEE829/` | IEEE 829 Test Plan (16 sections), Test Strategy, Scenarios, 52 Detailed Test Cases, Test Data Spec, RTM, Test Environment, Risk Assessment |
-| `01_Project_Analysis/` | Architecture, Module Inventory (`421` source files), Database Analysis (`53` tables), API Docs (`147` endpoints), Roles/RBAC, FRS, NFRS, Scope/Risks, & **SRS PDF** |
+| `01_Project_Analysis/` | Architecture, Module Inventory (`421` source files), Database Analysis (`53` tables), API Docs (`147` endpoints), Roles/RBAC, FRS, NFRS, & Scope/Risks |
 | `02_Team_Management/` | Team Details, RACI Matrix, Module Assignment & Peer Review Matrix, Individual Work Allocation, Testing Schedule, Peer Review Record (`PR-001`–`PR-008`) |
 | `03_Testing_Tools/` | Tool Selection & Setup Docs, Tool Execution Evidence, preserved Vitest configs, and `frontend_eslint_baseline.json` (`124` ESLint findings) |
 | `04_Black_Box_Testing/` | Black-Box Report (EP, BVA, Decision Table, State Transition, Error Guessing, Use Case), automated Black-Box runner, logs, and `4` UI screenshots |
